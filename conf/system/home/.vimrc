@@ -21,7 +21,7 @@ set softtabstop=4
 set tabstop=4
 " set textwidth=79
 autocmd FileType html,css,javascript,typescript,typescriptreact,ruby set ts=2 sts=2 sw=2
-autocmd FileType markdown,yaml,xml,vim,sh,zsh set ts=2 sts=2 sw=2
+autocmd FileType yaml,xml,json,vim,sh,zsh set ts=2 sts=2 sw=2
 autocmd FileType go set noexpandtab
 
 set foldmethod=syntax
@@ -131,8 +131,8 @@ autocmd FileType qf nnoremap <buffer> <C-t> <C-w><Enter>:cclose<CR><C-w>T
 autocmd FileType qf nnoremap <buffer> t <C-w><Enter><C-w>TgT<C-w><C-w>
 
 nnoremap <C-g> :tab YcmCompleter GoTo<CR>
-nnoremap fd :tab YcmCompleter GoTo<CR>
-nnoremap fD :YcmCompleter GoTo<CR>
+nnoremap fD :tab YcmCompleter GoTo<CR>
+nnoremap fd :YcmCompleter GoTo<CR>
 nnoremap fx :YcmCompleter GoToCallers<CR>
 map fw :FIND<CR>
 nnoremap <C-f> :SEARCH 
@@ -147,10 +147,10 @@ map <tab> za
 map <S-tab><S-tab> zM
 map <S-tab><tab> zR
 
-map <F2> :wa<CR>:EXEC 
+map <F2> :wa<CR>:RUN 
 map <F3> :call CopyPasteToggle()<CR>
 map <F4> :wa<CR>:COMMIT 
-map <F5> :checktime<CR> \| :GitGutterAll<CR> \| :YcmRestartServer<CR>
+map <F5> :checktime<CR> \| :GitGutterAll<CR> \| :CtrlPClearCache<CR> \| :YcmRestartServer<CR>
 map <F7> :YCMInstall 
 map <F8> :MARK 
 map <F9> :-tabmove<CR>
@@ -163,7 +163,7 @@ imap <F10> <ESC><F10>a
 imap <F11> <ESC><F11>
 imap <F12> <ESC><F12>
 
-command -nargs=* EXEC execute EXEC(<q-args>)
+command -nargs=* RUN execute RUN(<q-args>)
 command -nargs=* MARK execute MARK(<q-args>)
 command -nargs=* COMMIT execute 'silent tabdo windo !git add %' | execute '!clear; git commit -m "' . <q-args> . '"' | execute 'silent tabdo windo w'
 command -nargs=* SEARCH execute 'vimgrep /' . <q-args> . '/j **/*' | execute 'copen'
@@ -189,10 +189,10 @@ function! CurDir()
   return curdir
 endfunction
 
-function EXEC(args)
+function RUN(args)
   let cpl = ''
-  if filereadable('.vimexc')
-    let exc = './.vimexc %'
+  if filereadable('.vimex')
+    let exc = './.vimex %'
   elseif filereadable('makefile') || filereadable('Makefile')
     let exc = 'make'
   elseif( &ft == 'cpp')

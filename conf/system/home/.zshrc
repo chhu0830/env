@@ -46,19 +46,19 @@ ZSH_AUTOSUGGEST_STRATEGY=(match_prev_cmd history completion) # history)
 zi wait lucid light-mode for \
   atinit='zicompinit_fast' zsh-users/zsh-syntax-highlighting \
   atload='_zsh_autosuggest_start' zsh-users/zsh-autosuggestions \
-  zsh-users/zsh-completions \
+  zsh-users/zsh-completions
 
 zi ice wait'!' lucid
-zi snippet ~/.env/config/zcustom/zcustom.zsh
+zi snippet ~/.env/conf/package/zsh/zcustom.zsh
 
 zi ice wait'!1' lucid
-zi snippet ~/.env/config/zcustom/goenv.zsh
+zi snippet ~/.env/conf/package/zsh/goenv.zsh
 
 zi ice wait'!2' lucid
-zi snippet ~/.env/config/zcustom/pyenv.zsh
+zi snippet ~/.env/conf/package/zsh/pyenv.zsh
 
 zi ice wait'!3' lucid
-zi snippet ~/.env/config/zcustom/nvm.zsh
+zi snippet ~/.env/conf/package/zsh/nvm.zsh
 
 # zi light olivierverdier/zsh-git-prompt
 # ZSH_THEME_GIT_PROMPT_PREFIX="🐙"
@@ -109,13 +109,13 @@ function _prompt_git() {
       ref="${ref/.../}🔒"
     fi
 
-    ref="%F{008}${ref}%f"
+    ref="%F{008}${ref}%f "
 
     tracked=$(timeout ${timeout} git rev-list --left-right --count $(git branch --show-current)...origin/$(git branch --show-current) 2> /dev/null)
     ahead=$(echo ${tracked} | cut -f1)
     behind=$(echo ${tracked} | cut -f2)
-    [[ ${behind} -gt 0 ]] && gittr="${gittr}%F{yellow}↓${behind}"
-    [[ ${ahead} -gt 0 ]] && gittr="${gittr}%F{cyan}↑${ahead}"
+    [[ ${behind} -gt 0 ]] && gittr="${gittr}%F{yellow}↓${behind}%f"
+    [[ ${ahead} -gt 0 ]] && gittr="${gittr}%F{cyan}↑${ahead}%f"
     [[ -n ${gittr} ]] && ref="${ref}${gittr}"
 
     gitst=$(timeout ${timeout} git status --porcelain --ignore-submodules 2> /dev/null)
@@ -133,7 +133,7 @@ function _prompt_git() {
       [[ ${bothchanged} -gt 0 ]] && gitst="${gitst}%F{yellow}⥮${bothchanged}%f"
       [[ ${deleted} -gt 0 ]] && gitst="${gitst}%F{red}×${deleted}%f"
       [[ ${untracked} -gt 0 ]] && gitst="${gitst}%F{magenta}✶${untracked}%f"
-      [[ -n ${gitst} ]] && ref="${ref} ${gitst}" || ref="${ref} %F{green}✓%f"
+      [[ -n ${gitst} ]] && ref="${ref}${gitst}" || ref="${ref}%F{green}✓%f"
     fi
     print -Pn "🐙${ref}"
   fi
@@ -194,7 +194,7 @@ function precmd() {
 
   PROMPT='👤%F{magenta}%n%f 💻%F{cyan}%m%f 📁%F{white}%~%f ${prompt_git}'$'\n''${prompt_goenv}${prompt_pyenv}${prompt_nvm}🐈%F{yellow}%f '
   # RPROMPT='%{${_lineup_}%}%(?.%F{green}✓.%F{red}💀%?)%f ⏳%F{white}${prompt_exectime}%f 🕑%F{yellow}%D{%H:%M:%S}%f%{${_linedown_}%}'
-  RPROMPT='%(?.%F{green}✓.%F{red}💀%?)%f ⏳%F{white}${prompt_exectime}%f 🕑%F{yellow}%D{%H:%M:%S}%f'
+  RPROMPT='%(?.%F{green}✓.%F{red}💀%?)%f ⏳%F{white}${prompt_exectime}%f 🕑%F{yellow}%D{%H:%M:%S}%f 📅%F{cyan}%D{%Y-%m-%d}%f'
   # ▓▒░ 🗸 ✓ ✗ ✘ ⌥ …±🖧 🖳
   # ⚡💎🐳🌟🏄🔥✨👀💾💡🚫❗📣📚📺💨🐣🐛💬🌀🚀🐯👋🏠🔮🧪🤖🔁🔂🔃🔄🔀🔖🧰🎉🌟👻
   # 🔴🟠🟡🟢🔵🟣
